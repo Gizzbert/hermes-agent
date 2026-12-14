@@ -41,6 +41,10 @@ class MiniMaxProfile(ProviderProfile):
 minimax = MiniMaxProfile(
     name="minimax", aliases=("mini-max",), api_mode="anthropic_messages", env_vars=("MINIMAX_API_KEY",),
     base_url="https://api.minimax.io/anthropic", auth_type="api_key", default_aux_model="MiniMax-M3",
+    # The Anthropic-compatible catalog lives at /anthropic/v1/models. Without an explicit
+    # models_url the generic fetcher derives "<base_url>/models" -> /anthropic/models, which
+    # 404s, so the picker fell back to the curated 5-model list and never offered M4.
+    models_url="https://api.minimax.io/anthropic/v1/models",
 )
 
 minimax_cn = MiniMaxProfile(
